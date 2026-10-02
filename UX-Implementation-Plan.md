@@ -214,8 +214,9 @@ the existing confirmation-before-permanent-delete behavior is unchanged.
 PR [#50](https://github.com/aagocs/magicdesk/pull/50) is the H1 implementation:
 the desktop surface gains modifier selection, Ctrl+A and multi-item file
 operations while retaining confirmation and context-menu behavior. Its focused
-selection suite and full build are running in CI; physical mouse/keyboard
-validation remains pending.
+selection suite passed seven tests in 0.81 seconds on the Ubuntu CI runner. The
+full Android build is still running; physical mouse/keyboard validation remains
+pending.
 
 ## UX-020: first bounded shell candidate — Start keyboard navigation
 
