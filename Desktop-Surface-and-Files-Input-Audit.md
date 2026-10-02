@@ -33,7 +33,7 @@ visible.
 | # | Convention | Today | Class | Proposal | Confirming check |
 | --- | --- | --- | --- | --- | --- |
 | H1 | Multi-selection on the desktop surface: Ctrl/Shift+click, Ctrl+A | Single selection; `SELECT_ALL` falls to `default: return false` | Missing | Extend the desktop selection model to a set; reuse Files' anchor/range logic if it can be shared without copying; handle `SELECT_ALL`, multi-file copy/cut/delete | Select several desktop items with keyboard and mouse; copy/paste moves all |
-| H2 | Rubber-band (drag-rectangle) selection | No rubber-band or marquee handler found in either view | Missing | Add as a view-level gesture on empty background; must not steal the background context-menu path or drag-and-drop | Drag on empty space selects intersecting items; right-click on empty space still opens the menu |
+| H2 | Rubber-band (drag-rectangle) selection | No rubber-band or marquee handler found in either view | Missing | Add a primary-button gesture only on empty desktop grid space; use visible file-item bounds, compose with H1's replace/additive selection, and preserve parent context-menu, item drag and grid drop paths | Drag in either direction selects only intersecting visible items; menus, background taps, item drag/drop, and H1 copy/delete continue to work |
 | H3 | Arrow-key movement of the selection | No handler in [`FileKeyboardCommand`](https://github.com/aagocs/magicdesk/blob/main/app/src/main/java/io/github/mekhontsev/magicdesk/FileKeyboardCommand.java) or the activities; whether Android focus traversal already moves selection was **not** traced | Unverified | Reproduce on a device first; if absent, add Up/Down/Left/Right/Home/End selection moves with Shift extending | Arrow keys move the highlighted item; Enter opens it |
 | H4 | Shift+Delete deletes permanently; Delete moves to a recycle bin | Delete is always permanent after a confirm; no trash exists in the app; Shift+Delete is unmapped (`hasNoModifiers`) | Design decision | Decide whether a trash is wanted at all. If not, keep the confirm and map Shift+Delete to the same action without being a separate behavior | Decision recorded in the issue |
 | H5 | Alt+Left / Alt+Right folder history | Only parent navigation (Backspace, Alt+Up) | Missing, low | Optional back/forward stack in the Files tool | History moves between visited folders |
@@ -57,7 +57,24 @@ Follow-ups: [H1 multi-selection](https://github.com/aagocs/magicdesk/issues/46) 
 PR [#50](https://github.com/aagocs/magicdesk/pull/50) implements Ctrl/Shift
 multi-selection, Ctrl+A, selected-set copy/cut/delete and grouped file dragging.
 The seven-test selection model suite passed in CI in 0.81 seconds on the Ubuntu
-runner. Android build checks are still running; physical mouse/keyboard
-behavior remains unverified until device validation is available. The change
-preserves the confirmation before permanent deletion and the existing per-item
-context menu actions.
+runner. Android build and unit checks passed on the latest run; the Windows
+smoke job is still running. Physical mouse/keyboard behavior remains unverified
+until device validation is available. The change preserves the confirmation
+before permanent deletion and the existing per-item context menu actions.
+
+### H2 implementation notes (proposal; source-derived)
+
+Keep marquee geometry separate from Android touch dispatch so rectangle
+normalization, item intersection, viewport clipping, and modifier behavior can
+be tested in the fast host selection suite. Feed it only rendered `file:` item
+bounds; exclude widgets and non-file grid affordances. Draw the marquee as a
+non-interactive grid-local overlay and update selection highlights without
+rebuilding grid children on every pointer move.
+
+Start only on a primary-button drag from empty grid space. Item views own their
+drag gestures and the grid owns drop routing, while the wallpaper parent owns
+background taps and long-press context menus. Preserve those paths, as well as
+secondary-button menus. Define cancel, resize, reversed-direction, edge-touch,
+and partially clipped item behavior in host tests before wiring the gesture.
+The device acceptance check in issue #47 remains required for physical mouse
+and touch behavior.
