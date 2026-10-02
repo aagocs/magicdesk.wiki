@@ -45,12 +45,28 @@ seconds**. These timings are a local measurement, not a guarantee. The suites
 cover only their listed boundaries and do not replace the final repository
 verification gate.
 
+For desktop-surface file selection, run the dedicated fresh-compile suite:
+
+```sh
+python scripts/verify-host.py --suite selection
+```
+
+It exercises the production selection model: Ctrl toggling and range anchors,
+inclusive Shift ranges, additive ranges, Ctrl+A, ordered membership for
+clipboard actions, stale-item removal and clearing. Seven JUnit tests are
+included. The suite was added with the H1 implementation in PR #50; CI is the
+current result source, and physical mouse/keyboard behavior still needs device
+verification. The desktop-host workflow runs this suite alongside the other
+focused host suites on relevant pull requests.
+
 The [desktop host checks workflow](https://github.com/aagocs/magicdesk/blob/main/.github/workflows/desktop-host-checks.yml)
-runs all three focused suites on relevant pull requests. [Android CI](https://github.com/aagocs/magicdesk/blob/main/.github/workflows/ci.yml)
-runs them immediately after Java setup, before native/Android work. Other changes
-need their own owning fixtures; passing one focused suite says nothing about
-unrelated task, graphics or framework behavior. With an Android toolchain, use
-filtered Gradle unit tests for boundaries not covered by this runner.
+runs the focused Start, input, parser and selection suites on relevant pull
+requests, plus the taskbar pin fixtures. [Android CI](https://github.com/aagocs/magicdesk/blob/main/.github/workflows/ci.yml)
+continues to run Start, input and parser suites immediately after Java setup,
+before native/Android work. Other changes need their own owning fixtures;
+passing one focused suite says nothing about unrelated task, graphics or
+framework behavior. With an Android toolchain, use filtered Gradle unit tests
+for boundaries not covered by this runner.
 
 ## 2. Reproduce on an identified device and build
 

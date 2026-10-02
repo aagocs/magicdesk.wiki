@@ -211,6 +211,12 @@ requires an authorized-device check before changing arrow-key selection behavior
 Whether Files should gain a recycle-bin workflow remains a product decision;
 the existing confirmation-before-permanent-delete behavior is unchanged.
 
+PR [#50](https://github.com/aagocs/magicdesk/pull/50) is the H1 implementation:
+the desktop surface gains modifier selection, Ctrl+A and multi-item file
+operations while retaining confirmation and context-menu behavior. Its focused
+selection suite and full build are running in CI; physical mouse/keyboard
+validation remains pending.
+
 ## UX-020: first bounded shell candidate — Start keyboard navigation
 
 Source finding: in
