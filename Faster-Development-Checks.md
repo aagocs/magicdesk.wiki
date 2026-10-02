@@ -23,15 +23,30 @@ explicit paths are accepted with `--junit-jar` and `--hamcrest-jar`.
 The runner compiles fresh classes in temporary storage, extracts the existing
 production-body fixtures and propagates compilation/test failures. It does not
 reuse stale test classes. The Start suite includes selection, navigation,
-destination and application-catalog tests: **24 tests in 2.64 seconds** on the
-a Windows/JDK 17 test environment, or 3.26 seconds including initial JAR
+destination and application-catalog tests: **24 tests in 2.64 seconds** on a
+Windows/JDK 17 test environment, or 3.26 seconds including initial JAR
 downloads. A new paging regression failed before the production fix and passed
 after it. These are observed timings, not performance guarantees.
 
-[Desktop host checks](https://github.com/aagocs/magicdesk/blob/main/.github/workflows/desktop-host-checks.yml) runs this
-small suite separately for relevant pull requests. The full CI workflow also
-runs it immediately after Java setup, before native/Android work. Other changes
-need their own owning fixtures; passing the Start suite says nothing about
+Two additional suites keep input and state parsing feedback independent from
+Android builds:
+
+```sh
+python scripts/verify-host.py --suite input
+python scripts/verify-host.py --suite parsers
+```
+
+The `input` suite covers event-committed focus and routing leases (**16 tests**).
+The `parsers` suite covers SystemUI desktop/transition state, task-local insets
+and task-stack parsing (**27 tests**). On a Windows/JDK 17 test run, these
+finished in **1.38 seconds** and **1.17 seconds**, respectively; both compile
+fresh production and test classes. These suites cover only their listed
+boundaries and do not replace the final repository verification gate.
+
+The [desktop host checks workflow](https://github.com/aagocs/magicdesk/blob/main/.github/workflows/desktop-host-checks.yml)
+runs all three focused suites on relevant pull requests. [Android CI](https://github.com/aagocs/magicdesk/blob/main/.github/workflows/ci.yml)
+runs them immediately after Java setup, before native/Android work. Other changes
+need their own owning fixtures; passing one focused suite says nothing about
 unrelated task, graphics or framework behavior. With an Android toolchain, use
 filtered Gradle unit tests for boundaries not covered by this runner.
 
