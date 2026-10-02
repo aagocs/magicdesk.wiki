@@ -62,13 +62,22 @@ mouse/keyboard behavior remains unverified until device validation is available.
 The change preserves the confirmation before permanent deletion and the
 existing per-item context menu actions.
 
-### H2 implementation notes (proposal; source-derived)
+### H2 implementation status
+
+[PR #55](https://github.com/aagocs/magicdesk/pull/55) adds desktop-only
+marquee selection over empty grid space. It draws a clipped overlay, hits only
+visible `file:` item bounds, replaces selection on plain drag, toggles hits on
+Ctrl-drag, adds hits on Shift-drag, and restores the starting selection when
+the gesture is cancelled. The focused and full CI runs are pending; device
+pointer, context-menu and drag/drop validation is still required.
+
+### H2 boundaries and acceptance
 
 Keep marquee geometry separate from Android touch dispatch so rectangle
 normalization, item intersection, viewport clipping, and modifier behavior can
 be tested in the fast host selection suite. Feed it only rendered `file:` item
-bounds; exclude widgets and non-file grid affordances. Draw the marquee as a
-non-interactive grid-local overlay and update selection highlights without
+bounds; exclude widgets and non-file grid affordances. The marquee is drawn as
+a non-interactive grid-local overlay and selection highlights update without
 rebuilding grid children on every pointer move.
 
 Start only on a primary-button drag from empty grid space. Item views own their

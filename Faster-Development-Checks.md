@@ -51,13 +51,16 @@ For desktop-surface file selection, run the dedicated fresh-compile suite:
 python scripts/verify-host.py --suite selection
 ```
 
-It exercises the production selection model: Ctrl toggling and range anchors,
-inclusive Shift ranges, additive ranges, Ctrl+A, ordered membership for
-clipboard actions, stale-item removal and clearing. Seven JUnit tests are
-included. In PR #50, the suite passed on the Ubuntu CI runner in **0.81 seconds**
-(one observed run, not a performance guarantee). Physical mouse/keyboard
-behavior still needs device verification. The desktop-host workflow runs this
-suite alongside the other focused host suites on relevant pull requests.
+It exercises the production selection model and desktop marquee policy:
+Ctrl toggling and range anchors, inclusive Shift ranges, Ctrl+A, clipboard
+ordering, stale-item removal, rectangle normalization/intersection/clipping,
+gesture slop and cancellation, modifier-based marquee selection, and source
+checks for the Android integration seams. PR #55 defines 23 JUnit tests across
+those cases. The prior H1-only suite passed on the Ubuntu runner in **0.81
+seconds**; the expanded suite's CI result and timing are pending. Physical
+pointer behavior still needs device verification. The desktop-host workflow
+runs this suite alongside the other focused host suites on relevant pull
+requests.
 
 The [desktop host checks workflow](https://github.com/aagocs/magicdesk/blob/main/.github/workflows/desktop-host-checks.yml)
 runs the focused Start, input, parser and selection suites on relevant pull
