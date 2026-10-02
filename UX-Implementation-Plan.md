@@ -189,6 +189,17 @@ owns physical/remote input. App launch destination must not implicitly acquire
 input. Extend existing input lifecycle/routing and shortcut fixtures only at
 the boundary identified by the reproduction.
 
+### Keyboard shortcut conventions
+
+The [Desktop Keyboard Shortcut Audit](https://github.com/aagocs/magicdesk/wiki/Keyboard-Shortcut-Audit)
+records the current-main chord inventory and separates source findings,
+proposals, reported host checks, and device confirmation. Issues [#33](https://github.com/aagocs/magicdesk/issues/33),
+[#34](https://github.com/aagocs/magicdesk/issues/34), [#35](https://github.com/aagocs/magicdesk/issues/35),
+and [#37](https://github.com/aagocs/magicdesk/issues/37) track the bounded gaps.
+The #34 and #35 code handoffs have not yet landed on main; check the issues for
+current CI/device status. The proposed #35 convention adds Win+A while
+preserving Win+Q as an alias, and this is recorded on the issue.
+
 ## UX-020: first bounded shell candidate — Start keyboard navigation
 
 Source finding: in

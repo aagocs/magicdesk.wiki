@@ -6,6 +6,7 @@
 * [[Faster Development Checks]]
 * [[Workstation and Application Compatibility]]
 * [[Taskbar Interaction Audit]]
+* [[Keyboard Shortcut Audit]]
 * [[HOME Ownership Design]]
 * [[SDK-less Compile and Unit-Test Check]]
 
