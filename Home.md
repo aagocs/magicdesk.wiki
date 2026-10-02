@@ -1,1 +1,13 @@
-Welcome to the magicdesk wiki!
+# MagicDesk project wiki
+
+Welcome to the MagicDesk project wiki. This is the canonical home for the fork direction, implementation plan, focused verification guidance, compatibility roadmap, and current desktop interaction audits.
+
+## Start here
+
+- [Fork Product Direction](https://github.com/aagocs/magicdesk/wiki/Fork-Product-Direction) defines the phone and workstation UX contract and architecture guardrails.
+- [UX Implementation Plan](https://github.com/aagocs/magicdesk/wiki/UX-Implementation-Plan) tracks prioritized outcomes, issues, evidence, and handoffs.
+- [Faster Development Checks](https://github.com/aagocs/magicdesk/wiki/Faster-Development-Checks) describes the short edit/test loop and final verification gate.
+- [Workstation and Application Compatibility](https://github.com/aagocs/magicdesk/wiki/Workstation-and-Application-Compatibility) stages daily workstation and local application compatibility work.
+- [Taskbar Interaction Audit](https://github.com/aagocs/magicdesk/wiki/Taskbar-Interaction-Audit) maps taskbar and window behaviors to source owners and reproduction checks.
+
+Coding agents should read the repository [AGENTS.md](https://github.com/aagocs/magicdesk/blob/main/AGENTS.md), which points back here and retains repository-specific engineering rules. Issues are the canonical place for live status once a work item has an issue.
