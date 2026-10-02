@@ -57,10 +57,10 @@ Follow-ups: [H1 multi-selection](https://github.com/aagocs/magicdesk/issues/46) 
 PR [#50](https://github.com/aagocs/magicdesk/pull/50) implements Ctrl/Shift
 multi-selection, Ctrl+A, selected-set copy/cut/delete and grouped file dragging.
 The seven-test selection model suite passed in CI in 0.81 seconds on the Ubuntu
-runner. Android build and unit checks passed on the latest run; the Windows
-smoke job is still running. Physical mouse/keyboard behavior remains unverified
-until device validation is available. The change preserves the confirmation
-before permanent deletion and the existing per-item context menu actions.
+runner. Android build, unit checks and Windows smoke all passed. Physical
+mouse/keyboard behavior remains unverified until device validation is available.
+The change preserves the confirmation before permanent deletion and the
+existing per-item context menu actions.
 
 ### H2 implementation notes (proposal; source-derived)
 

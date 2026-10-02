@@ -215,10 +215,18 @@ PR [#50](https://github.com/aagocs/magicdesk/pull/50) is the H1 implementation:
 the desktop surface gains modifier selection, Ctrl+A and multi-item file
 operations while retaining confirmation and context-menu behavior. Its focused
 selection suite passed seven tests in 0.81 seconds on the Ubuntu CI runner. The
-Android build, unit tests and Android/X11/Wayland boundary checks passed in the
-latest CI run; its Windows smoke job is still running. Physical mouse/keyboard
-validation remains pending. Use the focused selection suite for edit feedback
-instead of rerunning the full pipeline after every selection-model change.
+Android build, unit tests, Android/X11/Wayland boundary checks and Windows smoke
+all passed. Physical mouse/keyboard validation remains pending. Use the focused
+selection suite for edit feedback instead of rerunning the full pipeline after
+every selection-model change.
+
+### UX-012f-H2: desktop marquee selection (in progress)
+
+Issue [#47](https://github.com/aagocs/magicdesk/issues/47) is claimed on branch
+`codex/ux-012f-h2-marquee`, based on merged H1. The implementation is scoped to
+the empty desktop grid: host-testable rectangle and gesture logic first, then
+grid-local drawing and pointer dispatch that preserve item drag/drop and
+wallpaper context gestures. Physical pointer validation remains pending.
 
 ## UX-020: first bounded shell candidate — Start keyboard navigation
 
