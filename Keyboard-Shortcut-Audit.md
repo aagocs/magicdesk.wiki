@@ -1,7 +1,7 @@
 # Desktop Keyboard Shortcut Audit (UX-012a)
 
 Source-only audit for [issue #30](https://github.com/aagocs/magicdesk/issues/30),
-against main `e6ce56c5` (the source tree is unchanged from `0fc0f69`). Findings
+against main `e0eabe82`. Findings
 are **source findings**; proposals are **proposed**; nothing here is
 device-verified. Direction: mouse and keyboard on a workstation target follow
 familiar Windows/Linux conventions ([Fork Product Direction](https://github.com/aagocs/magicdesk/wiki/Fork-Product-Direction)).
@@ -27,7 +27,7 @@ familiar Windows/Linux conventions ([Fork Product Direction](https://github.com/
 | Alt+Tab / Alt+Shift+Tab | Task switcher, committed on Alt release | Conventional |
 | Ctrl+Alt+Tab (then Tab / Shift+Tab, Esc cancels) | Display switch | Not a persistent switcher as on Windows |
 | Alt+F4 | Close active window | Conventional |
-| Ctrl+Space | Toggle hardware keyboard layout | See G2 |
+| Win+Space | Toggle hardware keyboard layout | See G2 |
 | Esc | Dismiss transient MagicDesk UI | Not consumed; reaches the app too |
 | Win+Up | Fullscreen (`SHORTCUT_FULLSCREEN`) | MagicDesk's maximize equivalent |
 | Win+Down | Restore, then minimize | Matches Windows |
@@ -36,20 +36,25 @@ familiar Windows/Linux conventions ([Fork Product Direction](https://github.com/
 | Win+L | Lock device | Conventional |
 | Win+I | MagicDesk settings | Windows opens Settings |
 | Win+N | Notifications | Windows: notification center |
-| Win+Q | Android system controls | Windows: search; see G3 |
+| Win+E | Open Files | Built-in file manager; see G4 |
+| Ctrl+Shift+Esc | Open Task Manager | Built-in task manager; see G5 |
+| Win+S / Ctrl+Esc | Open Start | Intended to focus Start search; device confirmation pending |
+| Win+A / Win+Q | Android system controls | Win+Q retained as a compatibility alias; Windows uses Win+A for quick settings |
 | Win+Backspace | Android Back | No desktop analog |
 | Win+Print Screen / Win+Shift+Print Screen | Screenshot / recording | |
 | Win+/ | Shortcut help | |
 
-A recognized chord is emitted once on key-down; its repeats return `NONE` while remaining consumed until key-up. Unrecognized combinations return `NONE` unconsumed and reach the focused application. Every Win+Shift combination other than Print Screen is currently unrecognized.
+A recognized chord is emitted once on key-down; its repeats return `NONE` while remaining consumed until key-up. Ctrl+Space now passes to the focused app. Unrecognized combinations return `NONE` unconsumed and reach the focused application. Every Win+Shift combination other than Print Screen is currently unrecognized.
 
 ## Gaps against a conventional desktop set
 
 | # | Convention | Today | Class | Proposal | Confirming check |
 | --- | --- | --- | --- | --- | --- |
 | G1 | Tapping the Windows key opens Start | A Meta press/release is consumed with `Action.NONE` by the state machine. Start is toggled only in `DesktopInputController` when the shell window has focus **and** `!isFullKeyboardShortcutMode()`. With the key filter ready, that branch is skipped, so no code path toggles Start on a lone Meta tap. | Possible missing behavior | Emit a Start action on Meta release when no chord key was used in between, from the state machine; keep suppressing the system's own Meta action. | Filter active, app focused: tap Win → Start opens once; Win+D etc. do not also open Start. |
-| G2 (#34 implementation handoff; not yet in main) | Layout switch is Win+Space (Windows, GNOME) or Alt+Shift | Main currently maps Ctrl+Space to layout switching, which conflicts with application chords. | Conflicts with application chords | Use Win+Space by default and pass Ctrl+Space through unchanged. | Terminal/editor receives Ctrl+Space; Win+Space switches layout. |
-| G3–G5 (#35 implementation handoff; not yet in main) | Win+S / Ctrl+Esc opens Start search; Win+A opens system controls; Win+E opens Files; Ctrl+Shift+Esc opens Task Manager | Main maps Win+Q to system controls; it has no direct Start-search, Files or Task Manager chord. | Missing or convention mismatch | Add the requested launcher chords; keep Win+Q as a compatibility alias when adding Win+A. | Chord opens once on the input display, repeated launch reuses the window, and non-Desktop/app input passes through. |
+| G2 (#34; implemented in [PR #40](https://github.com/aagocs/magicdesk/pull/40)) | Layout switch is Win+Space (Windows, GNOME) or Alt+Shift | Main now passes Ctrl+Space through and toggles layout with Win+Space. | Host behavior implemented; device check pending | Keep Win+Space as the default and preserve normal Ctrl+Space delivery. | Terminal/editor receives Ctrl+Space; Win+Space switches layout. |
+| G3 (#35; implemented in [PR #40](https://github.com/aagocs/magicdesk/pull/40)) | Win+S / Ctrl+Esc opens Start search; Win+A opens system controls | Main maps Win+S and Ctrl+Esc to Start, and Win+A/Win+Q to system controls. Whether the search field receives keyboard focus needs changed-build device confirmation. | Implemented; focus/device validation pending | Keep the existing dispatch and confirm search focus; preserve Win+Q as an alias. | Chord opens the intended panel on the input display and Start search accepts typing immediately. |
+| G4 (#35; implemented in [PR #40](https://github.com/aagocs/magicdesk/pull/40)) | Win+E opens the file manager | Main maps Win+E to the built-in Files launcher through the display-aware gateway. | Implemented; device validation pending | Reuse the existing app-placement path. | Opens on the input display and reuses an existing window. |
+| G5 (#35; implemented in [PR #40](https://github.com/aagocs/magicdesk/pull/40)) | Ctrl+Shift+Esc opens the task manager | Main maps the chord to the built-in Task Manager. | Implemented; device validation pending | Reuse the existing built-in launch path. | Opens once on the input display; outside Desktop the chord reaches the focused app. |
 | G6 | Win+1…9 activates or launches the nth taskbar item | No chord. | Missing | Activate through `DesktopTaskController` focus path; launch pinned item when not running. Depends on profile-correct taskbar identity ([#18](https://github.com/aagocs/magicdesk/issues/18)) and stable taskbar order. | Same entry as the nth taskbar button; no second observer. |
 | G7 | Win+Shift+Left/Right moves the window to another display | `if (shift) return NONE` after Print Screen. | Missing | Move through the existing task-transfer path; display ordering must match Ctrl+Alt+Tab. | Window changes display, keeps mode and focus. |
 | G8 | Win+Tab / overview | No chord in the state machine. `AGENTS.md` and product direction refer to an overview that shares the task gateway; its entry point was not traced here. | Missing | Trace the overview entry point, then map it. Low priority. | Chord opens the same overview as its current trigger. |
@@ -60,7 +65,7 @@ Android's and are not candidates.
 
 ## Implementation and validation state
 
-The main branch baseline above has not yet incorporated the shortcut changes. The author reported host-side implementation and JVM checks for #34 and #35 on an unmerged feature branch; full PR CI and keyboard-equipped device confirmation remain outstanding. See [#34](https://github.com/aagocs/magicdesk/issues/34) and [#35](https://github.com/aagocs/magicdesk/issues/35) for live status. The remaining G3 decision is to add Win+A and keep Win+Q as an alias; this is documented on #35.
+PR #40 is merged at the main baseline above. Its focused desktop host check passed in 18 seconds. The full Android CI build and changed-build keyboard/device checks remain pending. Issues [#34](https://github.com/aagocs/magicdesk/issues/34) and [#35](https://github.com/aagocs/magicdesk/issues/35) remain open for those checks; issue #35 specifically tracks Start search focus and built-in app placement.
 
 ## Follow-ups
 
