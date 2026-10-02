@@ -10,7 +10,7 @@ HOME hosting boundary. UX-020 is the first bounded desktop shell candidate;
 it can progress independently once its reproduction is established. Do not
 attempt the entire UX redesign in one change.
 
-## Current status
+## Current evidence and boundaries
 
 - Source audit completed against `ec4bd633` on 2026-10-02. UX-020 now has an
   implementation merged in [PR #2](https://github.com/aagocs/magicdesk/pull/2);
@@ -20,9 +20,10 @@ attempt the entire UX redesign in one change.
 - Wired monitor/mouse/keyboard and portable PC/scrcpy sessions have equal
   priority. Wireless remains a regression target; explicit phone Desktop must
   remain functional.
-- GitHub Issues were disabled when this plan was created. Track stable IDs here
-  until issue tracking is enabled, then link issues rather than duplicating their
-  changing status. Do not enable repository settings as part of UX work.
+- GitHub Issues are enabled. Use issues for live ownership and progress; this
+  plan records outcomes, dependencies and acceptance evidence. Follow the
+  [coordination protocol #4](https://github.com/aagocs/magicdesk/issues/4) when
+  claiming or handing off work.
 - Complete current-main compatibility and exact Start reproductions were
   captured privately on API 35 under shell UID 2000. Changed-build independent
   Start checks pass on the phone and an owned 1280x720/160-dpi virtual display;
@@ -35,26 +36,21 @@ attempt the entire UX redesign in one change.
   Wired hardware and portable physical-input coverage remain pending, with equal
   product priority. Never include personal setup details or credentials here.
 
-Statuses mean: **investigated** = source boundary traced; **planned** = acceptance
-defined; **in progress** = implementation underway; **verified** = required checks
-and current device evidence recorded. A source finding alone is not a verified
-user-visible bug. Update status and evidence with each implementation change.
-
 ## Work queue
 
-| ID | Priority | Outcome | Status | Prerequisite |
+| ID | Priority | Outcome | Evidence / remaining gap | Issue or implementation reference | Prerequisite |
 | --- | --- | --- | --- | --- |
-| UX-001 | P0 | Reproducible wired and portable baseline | In progress; phone and independent virtual Start baseline captured | Managed Desktop, wired and PC input coverage |
-| UX-010 | P0 | External-only Desktop preserves OEM HOME | Investigated; design unproven | UX-001 and framework hosting probe |
-| UX-011 | P0 | Portable output remains live with phone panel off | Planned | UX-001; repeat after UX-010 |
-| UX-012 | P0 | Direct PC and physical mouse/keyboard control | Investigated; device audit pending | UX-001; repeat after UX-010 |
-| UX-020 | P1 | Start keyboard selection stays visible and stable | Merged; CI, phone and independent virtual Start pass | Managed workstation and physical input coverage |
-| UX-021 | P1 | Consistent taskbar/window interactions | Source audit complete; follow-ups #18/#19 await reproduction | Managed Desktop and physical-input baseline |
-| UX-022 | P1 | Useful, compact workstation defaults | Planned | UX-020/021 findings and fresh-settings baseline |
-| TEST-001 | P1 | Faster, repeatable development feedback | Implemented; focused/full CI and semantic device checks pass, including failure cleanup | Extend focused suites as owning boundaries change |
-| UX-023 | P1 | Start Page Up/Down moves by the visible page | In review; host, Linux/Windows CI and phone/independent virtual Start pass | Managed workstation and physical input coverage |
-| WS-030 | P1 | Daily workstation workflows | Planned; see [workstation roadmap](https://github.com/aagocs/magicdesk/wiki/Workstation-and-Application-Compatibility) | OEM ownership, input and shell foundations |
-| GAME-001 | P1 | Gaming compatibility preflight | Planned; Linux client path unverified | Explicit environment preparation; see [gaming stages](https://github.com/aagocs/magicdesk/wiki/Workstation-and-Application-Compatibility#staged-work-and-acceptance) |
+| UX-001 | P0 | Reproducible wired and portable baseline | Phone and independent virtual Start baselines exist; managed Desktop, wired and PC input coverage is not established | [#8](https://github.com/aagocs/magicdesk/issues/8) | Managed Desktop, wired and PC input coverage |
+| UX-010 | P0 | External-only Desktop preserves OEM HOME | Current ownership path is traced; alternative hosting design remains unproven | [#5](https://github.com/aagocs/magicdesk/issues/5), [#6](https://github.com/aagocs/magicdesk/issues/6), [#7](https://github.com/aagocs/magicdesk/issues/7) | UX-001 and framework hosting probe |
+| UX-011 | P0 | Portable output remains live with phone panel off | No panel-off lifecycle evidence recorded | [#9](https://github.com/aagocs/magicdesk/issues/9) | UX-001; repeat after UX-010 |
+| UX-012 | P0 | Direct PC and physical mouse/keyboard control | Source paths are mapped; physical input coverage is not established | [#10](https://github.com/aagocs/magicdesk/issues/10) | UX-001; repeat after UX-010 |
+| UX-020 | P1 | Start keyboard selection stays visible and stable | CI, phone and independent virtual Start pass; managed workstation and physical-input coverage is pending | [#11](https://github.com/aagocs/magicdesk/issues/11), [PR #2](https://github.com/aagocs/magicdesk/pull/2) | Managed workstation and physical input coverage |
+| UX-021 | P1 | Consistent taskbar/window interactions | Source audit is complete; no user-visible fault is claimed device-verified | [#12](https://github.com/aagocs/magicdesk/issues/12), [#18](https://github.com/aagocs/magicdesk/issues/18), [#19](https://github.com/aagocs/magicdesk/issues/19) | Managed Desktop and physical-input baseline |
+| UX-022 | P1 | Useful, compact workstation defaults | Fresh-settings audit evidence is not yet recorded | [#13](https://github.com/aagocs/magicdesk/issues/13) | UX-020/021 findings and fresh-settings baseline |
+| TEST-001 | P1 | Faster, repeatable development feedback | Focused/full CI and semantic device checks pass, including failure cleanup | [PR #3](https://github.com/aagocs/magicdesk/pull/3); related follow-ups [#14](https://github.com/aagocs/magicdesk/issues/14), [#15](https://github.com/aagocs/magicdesk/issues/15) | Extend focused suites as owning boundaries change |
+| UX-023 | P1 | Start Page Up/Down moves by the visible page | Host, Linux/Windows CI and phone/independent virtual Start pass; managed workstation and physical input remain unverified | [#11](https://github.com/aagocs/magicdesk/issues/11), [PR #3](https://github.com/aagocs/magicdesk/pull/3) | Managed workstation and physical input coverage |
+| WS-030 | P1 | Daily workstation workflows | Full browser/editor/files/terminal workflow is not verified on wired or portable sessions | [#17](https://github.com/aagocs/magicdesk/issues/17) | OEM ownership, input and shell foundations |
+| GAME-001 | P1 | Gaming compatibility preflight | Linux client graphics path and capability reporting are not verified | [#17](https://github.com/aagocs/magicdesk/issues/17) | Explicit environment preparation; see [compatibility stages](https://github.com/aagocs/magicdesk/wiki/Workstation-and-Application-Compatibility#staged-work-and-acceptance) |
 
 P0 items define the product contract. A small P1 shell improvement may ship
 independently, but it does not fulfill the OEM-phone goal. Do not mark a P0 item
