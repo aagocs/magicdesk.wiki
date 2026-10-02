@@ -215,8 +215,10 @@ PR [#50](https://github.com/aagocs/magicdesk/pull/50) is the H1 implementation:
 the desktop surface gains modifier selection, Ctrl+A and multi-item file
 operations while retaining confirmation and context-menu behavior. Its focused
 selection suite passed seven tests in 0.81 seconds on the Ubuntu CI runner. The
-full Android build is still running; physical mouse/keyboard validation remains
-pending.
+Android build, unit tests and Android/X11/Wayland boundary checks passed in the
+latest CI run; its Windows smoke job is still running. Physical mouse/keyboard
+validation remains pending. Use the focused selection suite for edit feedback
+instead of rerunning the full pipeline after every selection-model change.
 
 ## UX-020: first bounded shell candidate — Start keyboard navigation
 
