@@ -201,6 +201,16 @@ alias. Its focused host check passed; full Android CI and changed-build device
 checks remain pending. Issue #35 also requires confirming that Start search has
 keyboard focus immediately after Win+S or Ctrl+Esc.
 
+### Desktop surface and Files interactions
+
+The [Desktop Surface and Files Input Audit](https://github.com/aagocs/magicdesk/wiki/Desktop-Surface-and-Files-Input-Audit)
+compares source-owned interactions without claiming device behavior. [H1](https://github.com/aagocs/magicdesk/issues/46)
+tracks desktop multi-selection, [H2](https://github.com/aagocs/magicdesk/issues/47)
+tracks rubber-band selection, and [H3](https://github.com/aagocs/magicdesk/issues/48)
+requires an authorized-device check before changing arrow-key selection behavior.
+Whether Files should gain a recycle-bin workflow remains a product decision;
+the existing confirmation-before-permanent-delete behavior is unchanged.
+
 ## UX-020: first bounded shell candidate — Start keyboard navigation
 
 Source finding: in

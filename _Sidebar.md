@@ -7,6 +7,7 @@
 * [[Workstation and Application Compatibility]]
 * [[Taskbar Interaction Audit]]
 * [[Keyboard Shortcut Audit]]
+* [[Desktop-Surface-and-Files-Input-Audit]]
 * [[HOME Ownership Design]]
 * [[SDK-less Compile and Unit-Test Check]]
 
