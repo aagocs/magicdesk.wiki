@@ -38,10 +38,12 @@ python scripts/verify-host.py --suite parsers
 
 The `input` suite covers event-committed focus and routing leases (**16 tests**).
 The `parsers` suite covers SystemUI desktop/transition state, task-local insets
-and task-stack parsing (**27 tests**). On a Windows/JDK 17 test run, these
-finished in **1.38 seconds** and **1.17 seconds**, respectively; both compile
-fresh production and test classes. These suites cover only their listed
-boundaries and do not replace the final repository verification gate.
+and task-stack parsing (**27 tests**). In the latest Windows/JDK 17 sequential
+run, each finished in **1.20 seconds** and compiled fresh production and test
+classes. Together with Start, all three suites ran **67 tests in about 5.1
+seconds**. These timings are a local measurement, not a guarantee. The suites
+cover only their listed boundaries and do not replace the final repository
+verification gate.
 
 The [desktop host checks workflow](https://github.com/aagocs/magicdesk/blob/main/.github/workflows/desktop-host-checks.yml)
 runs all three focused suites on relevant pull requests. [Android CI](https://github.com/aagocs/magicdesk/blob/main/.github/workflows/ci.yml)
