@@ -4,8 +4,9 @@ For agents and contributors whose environment cannot install the Android SDK
 (for example when `dl.google.com` is unreachable) but can reach Maven Central.
 `scripts/verify-sdkless.py` type-checks the app and its runtime modules and runs
 the JVM unit tests, so a cross-file change gets feedback in minutes instead of a
-full CI build. It complements the focused `scripts/verify-host.py` suites.
-The runner implementation is under review in [PR #28](https://github.com/aagocs/magicdesk/pull/28).
+full CI build. It complements the focused `scripts/verify-host.py` suites. The
+runner is maintained in
+[`scripts/verify-sdkless.py`](https://github.com/aagocs/magicdesk/blob/main/scripts/verify-sdkless.py).
 
 It is **not** a substitute for CI or device checks: there is no Lint, resource
 or manifest processing, native build or APK, and Android behavior is not
