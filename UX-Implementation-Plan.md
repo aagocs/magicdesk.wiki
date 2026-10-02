@@ -228,8 +228,9 @@ It adds host-tested rectangle and gesture logic, a non-interactive grid overlay,
 and primary-pointer selection from empty desktop space. Ctrl or Shift held at
 press adds the covered items in the merged implementation; the Ctrl-drag toggle
 convention is being reviewed separately in [PR #56](https://github.com/aagocs/magicdesk/pull/56).
-Focused desktop host checks passed. Full Android/Windows CI and physical pointer
-validation remain pending; #47 stays open for the device acceptance check.
+Focused desktop host checks passed. The Linux Android CI job passed in 7m34;
+Windows smoke was still running at the last check. Physical pointer validation
+remains pending; #47 stays open for the device acceptance check.
 
 
 ## UX-020: first bounded shell candidate — Start keyboard navigation

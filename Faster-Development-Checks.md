@@ -132,6 +132,12 @@ do not claim every native Exec task is cacheable or bypass verification. See
 The full-build speedup has not yet been measured. Full checks remain necessary;
 the measured improvement is quick feedback before spending time on them.
 
+On the merged H2 runtime candidate, the Android CI build job took 7m34; its
+Windows smoke job was still running at the last observation. This is one run,
+not a guarantee. The focused host job finished in 17 seconds, making it the
+appropriate edit loop; reserve the full cross-platform gate for a runtime
+candidate.
+
 Close an active Desktop through production cleanup before installing. Verify APK
 integrity and signature. Reuse the same development signing certificate and
 update in place to preserve settings, grants and MCP credentials. Do not repeat

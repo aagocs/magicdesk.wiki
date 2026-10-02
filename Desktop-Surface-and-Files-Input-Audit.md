@@ -70,7 +70,8 @@ visible `file:` item bounds, replaces selection on plain drag, and adds hits
 when Ctrl or Shift is held at press. It restores the starting selection when
 the gesture is cancelled. Ctrl-drag toggling, which matches common desktop file
 manager behavior, is under review in [PR #56](https://github.com/aagocs/magicdesk/pull/56).
-Focused host checks passed; full Android/Windows CI and physical pointer,
+Focused host checks passed. The Linux Android CI job passed in 7m34;
+Windows smoke was still running at the last check. Physical pointer,
 context-menu and drag/drop validation remain pending.
 
 
