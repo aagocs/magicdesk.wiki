@@ -220,14 +220,17 @@ all passed. Physical mouse/keyboard validation remains pending. Use the focused
 selection suite for edit feedback instead of rerunning the full pipeline after
 every selection-model change.
 
-### UX-012f-H2: desktop marquee selection (PR open)
+### UX-012f-H2: desktop marquee selection (merged)
 
 Issue [#47](https://github.com/aagocs/magicdesk/issues/47) is implemented in
-[PR #55](https://github.com/aagocs/magicdesk/pull/55), based on merged H1. It
-adds host-testable rectangle and gesture logic, grid-local marquee drawing,
-and empty-background pointer handling while retaining item drag/drop and
-wallpaper context gestures. Focused and full CI results are pending; physical
-pointer validation remains pending.
+[PR #52](https://github.com/aagocs/magicdesk/pull/52), merged on 2026-10-02.
+It adds host-tested rectangle and gesture logic, a non-interactive grid overlay,
+and primary-pointer selection from empty desktop space. Ctrl or Shift held at
+press adds the covered items in the merged implementation; the Ctrl-drag toggle
+convention is being reviewed separately in [PR #56](https://github.com/aagocs/magicdesk/pull/56).
+Focused desktop host checks passed. Full Android/Windows CI and physical pointer
+validation remain pending; #47 stays open for the device acceptance check.
+
 
 ## UX-020: first bounded shell candidate — Start keyboard navigation
 

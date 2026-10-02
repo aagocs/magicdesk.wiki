@@ -55,12 +55,12 @@ It exercises the production selection model and desktop marquee policy:
 Ctrl toggling and range anchors, inclusive Shift ranges, Ctrl+A, clipboard
 ordering, stale-item removal, rectangle normalization/intersection/clipping,
 gesture slop and cancellation, modifier-based marquee selection, and source
-checks for the Android integration seams. PR #55 defines 23 JUnit tests across
-those cases. The prior H1-only suite passed on the Ubuntu runner in **0.81
-seconds**; the expanded suite's CI result and timing are pending. Physical
-pointer behavior still needs device verification. The desktop-host workflow
-runs this suite alongside the other focused host suites on relevant pull
-requests.
+checks for the Android integration seams. PR #52 defines 24 tests across those
+cases; the focused checks passed in GitHub Actions. The combined focused job
+for Start, input, parsers, selection and taskbar checks took 17 seconds. This is
+an observed workflow duration including setup, not an isolated selection-suite
+timing. Physical pointer behavior still needs device verification.
+
 
 The [desktop host checks workflow](https://github.com/aagocs/magicdesk/blob/main/.github/workflows/desktop-host-checks.yml)
 runs the focused Start, input, parser and selection suites on relevant pull

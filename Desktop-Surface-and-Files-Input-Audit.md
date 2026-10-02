@@ -64,12 +64,15 @@ existing per-item context menu actions.
 
 ### H2 implementation status
 
-[PR #55](https://github.com/aagocs/magicdesk/pull/55) adds desktop-only
+[PR #52](https://github.com/aagocs/magicdesk/pull/52) merged desktop-only
 marquee selection over empty grid space. It draws a clipped overlay, hits only
-visible `file:` item bounds, replaces selection on plain drag, toggles hits on
-Ctrl-drag, adds hits on Shift-drag, and restores the starting selection when
-the gesture is cancelled. The focused and full CI runs are pending; device
-pointer, context-menu and drag/drop validation is still required.
+visible `file:` item bounds, replaces selection on plain drag, and adds hits
+when Ctrl or Shift is held at press. It restores the starting selection when
+the gesture is cancelled. Ctrl-drag toggling, which matches common desktop file
+manager behavior, is under review in [PR #56](https://github.com/aagocs/magicdesk/pull/56).
+Focused host checks passed; full Android/Windows CI and physical pointer,
+context-menu and drag/drop validation remain pending.
+
 
 ### H2 boundaries and acceptance
 
